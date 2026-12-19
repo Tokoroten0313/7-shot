@@ -106,10 +106,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   EnemySpeed: 2
-  HaveBullet: 0
   ExistDropBullet: 0
   targetChangeInterval: 2
   spawnManager: {fileID: 5167531989203458955, guid: b87b01a72c11773418c1ad897f451113, type: 3}
+  Bullet: {fileID: 5556774735498148815, guid: c55d0bd84c6f0214f94dd48110ed6bec, type: 3}
+  EnableShot: 0
+  ShotCount: 0
+  HaveBullet: 0
+  PlayerShotRate: 15
+  GoalShotRate: 15
+  WallBounceShotRate: 70
+  playerTransform: {fileID: 0}
+  enemyGoalTransform: {fileID: 0}
+  NormalShotRate: 70
+  ChargeShotRate: 30
+  topWallCollider: {fileID: 0}
+  bottomWallCollider: {fileID: 0}
 --- !u!61 &2241281552743337961
 BoxCollider2D:
   m_ObjectHideFlags: 0

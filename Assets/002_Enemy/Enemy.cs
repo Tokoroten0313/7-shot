@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -49,6 +50,13 @@ public class Enemy : MonoBehaviour
     //エネミーがバレットを所持しているかどうか
     public bool HaveBullet = false;
 
+    //プレイヤーのフェード状態
+    private bool isBlinking = false;
+
+    [Header("弾の生成位置")]
+    [SerializeField] private float StraightSpawnDistance = 1.2f;
+    [SerializeField] private float DiagonalSpawnDistance = 1.5f;
+
     private enum EnemyState
     {
         Move,       //通常移動
@@ -99,15 +107,24 @@ public class Enemy : MonoBehaviour
         switch (enemyState)
         {
             case EnemyState.Move:
-                EnemyMove();
+                if (!isBlinking)
+                {
+                    EnemyMove();
+                }
                 break;
 
             case EnemyState.GetBullet:
-                EnemyGetBullet();
+                if (!isBlinking)
+                {
+                    EnemyGetBullet();
+                }
                 break;
 
             case EnemyState.BulletShot:
-                EnemyShot();
+                if (!isBlinking)
+                {
+                    EnemyShot();
+                }
                 break;
             
             case EnemyState.none:
@@ -180,7 +197,7 @@ public class Enemy : MonoBehaviour
             EnableShot = true;
         }
 
-        //ここもenemy用に変更が必要
+        //発射の確認
         if (EnableShot == true && HaveBullet == true)
         {
             //ショットの種類選択
@@ -316,9 +333,26 @@ public class Enemy : MonoBehaviour
     //弾の生成
     private Bullet CreateBullet(Vector2 direction)
     {
+        // 方向を正規化
+        direction.Normalize();
+
+        // 斜め方向かどうか判定
+        bool isDiagonal =
+            Mathf.Abs(direction.x) > 0.001f &&
+            Mathf.Abs(direction.y) > 0.001f;
+
+        // 生成距離を決定
+        float spawnDistance = isDiagonal
+            ? DiagonalSpawnDistance
+            : StraightSpawnDistance;
+
+        // 発射位置を計算
+        Vector3 spawnPosition = transform.position
+            + (Vector3)(direction * spawnDistance);
+
         GameObject obj = Instantiate(
             Bullet,
-            transform.position,
+            spawnPosition,
             Quaternion.identity
         );
 
@@ -432,5 +466,51 @@ public class Enemy : MonoBehaviour
     private void EnemyAnimation()
     {
         
+    }
+
+    // 自分自身を点滅描写する
+    private void StartBlink()
+    {
+        if (isBlinking) return;
+
+        Renderer rend = GetComponent<Renderer>();
+
+        if (rend != null)
+        {
+            StartCoroutine(BlinkCoroutine(rend));
+        }
+    }
+
+    private IEnumerator BlinkCoroutine(Renderer rend)
+    {
+        float blinkDuration = 2f;
+        float blinkInterval = 0.2f;
+
+
+        float elapsed = 0f;
+        bool visible = true;
+        isBlinking = true;
+
+        while (elapsed < blinkDuration)
+        {
+            visible = !visible;
+            rend.enabled = visible;
+
+            yield return new WaitForSeconds(blinkInterval);
+            elapsed += blinkInterval;
+        }
+
+        // 最後は必ず表示状態に戻す
+        isBlinking = false;
+        rend.enabled = true;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("bullet"))
+        {
+            StartBlink();
+            Destroy(collision.gameObject);
+        }
     }
 }

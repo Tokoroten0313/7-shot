@@ -7,6 +7,8 @@ TagManager:
   - bullet
   - d_bullet
   - Enemy
+  - E_bullet
+  - P_bullet
   layers:
   - Default
   - TransparentFX

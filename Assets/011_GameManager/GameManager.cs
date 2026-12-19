@@ -1,4 +1,5 @@
 using UnityEngine;
+using static GamesettingManager;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,7 +15,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        
+        if (GamesettingManager.SelectedMode == GamesettingManager.GameMode.CPU)
+        {
+            // CPU‘Îí
+        }
+        else if (GamesettingManager.SelectedMode == GamesettingManager.GameMode.PvP)
+        {
+            // PvP‘Îí
+        }
     }
 
     void Update()
@@ -31,6 +39,7 @@ public class GameManager : MonoBehaviour
         if (Input.GetKey(KeyCode.Escape))
         {
             IsPaused = true;
+            Time.timeScale = IsPaused ? 0f : 1f;
         }
     }
 
@@ -46,11 +55,14 @@ public class GameManager : MonoBehaviour
 
     private void TimeAdd()
     {
+        /*
         if (GameTime <= 60)
         {
             GameTime += Time.deltaTime;
-        }
-        
+        }*/
+        //ã‹L‚æ‚è³Šm‚ÈŠÔ§ŒÀ
+        GameTime = Mathf.Min(GameTime, 60f);
+
     }
 
     private void GetTime()

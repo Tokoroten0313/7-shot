@@ -106,8 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3eed4dc739bc05e41a9a64681e3f045a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  PlayerVectorX: 0
-  PlayerVectorY: 0
+  PlayerVectorX: -1
+  PlayerVectorY: -1
   BulletBoundLimit: 5
   BulletSpeedMagnification: 3
 --- !u!50 &-5262899682716789323

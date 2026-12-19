@@ -22,14 +22,10 @@ public class Goal : MonoBehaviour
         {
             // ここで得点した弾の種類によって、点数を変えなければならない
             gmScore.Player1Score++;
-
-            Debug.Log("Player1の加点");
         }
         else
         {   // ここで得点した弾の種類によって、点数を変えなければならない
             gmScore.Player2Score++;
-
-            Debug.Log("Player2の加点");
         }
 
         // 衝突したBulletを削除する処理
