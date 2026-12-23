@@ -3,6 +3,12 @@ using static GamesettingManager;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("対戦キャラクター")]
+    [SerializeField] private GameObject Player1;
+    [SerializeField] private GameObject Player2;
+    [SerializeField] private GameObject Enemy;
+
+
     public float GameTime { get; private set; }
 
     //Player1のスコア
@@ -15,14 +21,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (GamesettingManager.SelectedMode == GamesettingManager.GameMode.CPU)
-        {
-            // CPU対戦
-        }
-        else if (GamesettingManager.SelectedMode == GamesettingManager.GameMode.PvP)
-        {
-            // PvP対戦
-        }
+        InitializeGameMode();
+        
     }
 
     void Update()
@@ -36,9 +36,9 @@ public class GameManager : MonoBehaviour
             TimeAdd();
         }
 
-        if (Input.GetKey(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            IsPaused = true;
+            IsPaused = !IsPaused;
             Time.timeScale = IsPaused ? 0f : 1f;
         }
     }
@@ -61,6 +61,7 @@ public class GameManager : MonoBehaviour
             GameTime += Time.deltaTime;
         }*/
         //上記より正確な時間制限
+        GameTime += Time.deltaTime;
         GameTime = Mathf.Min(GameTime, 60f);
 
     }
@@ -73,6 +74,22 @@ public class GameManager : MonoBehaviour
     private void Pause()
     {
 
+    }
+
+    private void InitializeGameMode()
+    {
+        if (GamesettingManager.SelectedMode == GameMode.CPU)
+        {
+            Player1.SetActive(true);
+            Player2.SetActive(false);
+            Enemy.SetActive(true);
+        }
+        else if (GamesettingManager.SelectedMode == GameMode.PvP)
+        {
+            Player1.SetActive(true);
+            Player2.SetActive(true);
+            Enemy.SetActive(false);
+        }
     }
 
 }

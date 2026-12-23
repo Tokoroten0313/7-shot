@@ -4,6 +4,9 @@ public class Bullet : MonoBehaviour
 {
     private Rigidbody2D bullet;
 
+    // 発射元がPlayer1かどうか
+    private bool IsPlayer1;
+
     // 弾が一度反射したかどうか
     private bool HitWall = false;
     // 初期の弾の進行方向
@@ -54,7 +57,14 @@ public class Bullet : MonoBehaviour
             // 発射方向が設定されていない場合の補正
             if (PlayerVectorX == 0 && PlayerVectorY == 0)
             {
-                PlayerVectorX = 1;
+                if (IsPlayer1)
+                {
+                    PlayerVectorX = 1;
+                }
+                else
+                {
+                    PlayerVectorX = -1;
+                }
             }
 
             BulletVector = new Vector3(
@@ -86,6 +96,11 @@ public class Bullet : MonoBehaviour
     private void BulletDestroy()
     {
 
+    }
+
+    public void SetOwner(bool isPlayer1)
+    {
+        IsPlayer1 = isPlayer1;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

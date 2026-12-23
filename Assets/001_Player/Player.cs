@@ -7,10 +7,13 @@ public class Player : MonoBehaviour
     //定数
     //弾のチャージタイム
     private static float CHARGE_TIME = 1;
+
     //行動制限
-    private static float LIMITPOSX = 8.4f;
-    private static float LIMITPOSY = 4.4f;
-    private static float LIMITPOSX_HALFLINE = -0.4f;
+    [Header("移動可能範囲")]
+    [SerializeField] private float MinX = -8.4f;
+    [SerializeField] private float MaxX = -0.4f;
+    [SerializeField] private float MinY = -4.4f;
+    [SerializeField] private float MaxY = 4.4f;
 
     //プレイヤーの速度
     [SerializeField] private float PlayerSpeed = 2;
@@ -52,6 +55,9 @@ public class Player : MonoBehaviour
     [SerializeField] private KeyCode RightKey;
     [SerializeField] private KeyCode ShotKey;
 
+    //プレイヤー1とプレイヤー2の判別変数
+    [SerializeField] private bool IsPlayer1;
+
     void Start()
     {
         
@@ -74,37 +80,35 @@ public class Player : MonoBehaviour
         Vector3 move = Vector3.zero;
 
         
-        if (Input.GetKey(KeyCode.W))
+        if (Input.GetKey(UpKey))
         {
-            if (LIMITPOSY > transform.position.y)
-            {
-                move += Vector3.up * PlayerSpeed;
-            }
-        }
-        if (Input.GetKey(KeyCode.A))
-        {
-            if (-LIMITPOSX < transform.position.x)
-            {
-                move += Vector3.left * PlayerSpeed;
-            }
-        }
-        if (Input.GetKey(KeyCode.S))
-        {
-            if (-LIMITPOSY < transform.position.y)
-            {
-                move += Vector3.down * PlayerSpeed;
-            }
-        }
-        if (Input.GetKey(KeyCode.D))
-        {
-            if (LIMITPOSX_HALFLINE > transform.position.x)
-            {
-                move += Vector3.right * PlayerSpeed;
-            }
-                
+            move += Vector3.up;
         }
 
-        transform.Translate(move * Time.deltaTime);
+        if (Input.GetKey(DownKey))
+        {
+            move += Vector3.down;
+        }
+
+        if (Input.GetKey(LeftKey))
+        {
+            move += Vector3.left;
+        }
+
+        if (Input.GetKey(RightKey))
+        {
+            move += Vector3.right;
+        }
+
+        // 移動処理
+        Vector3 nextPosition = transform.position
+            + move * PlayerSpeed * Time.deltaTime;
+
+        // 移動可能範囲に収める
+        nextPosition.x = Mathf.Clamp(nextPosition.x, MinX, MaxX);
+        nextPosition.y = Mathf.Clamp(nextPosition.y, MinY, MaxY);
+
+        transform.position = nextPosition;
     }
 
     private void PlayerShot()
@@ -118,12 +122,12 @@ public class Player : MonoBehaviour
             EnableShot = true;
         }
 
-        if (Input.GetKey(KeyCode.Space))
+        if (Input.GetKey(ShotKey))
         {
             ChargeTimer += Time.deltaTime;
         }
 
-        if ((Input.GetKeyUp(KeyCode.Space)) && (EnableShot == true) && (HaveBullet == true))
+        if ((Input.GetKeyUp(ShotKey)) && (EnableShot == true) && (HaveBullet == true))
         {
             //入力されている移動の角度の取得
             bullet.PlayerVectorX = Input.GetAxisRaw("Horizontal") ;
@@ -134,9 +138,17 @@ public class Player : MonoBehaviour
             Vector2 shotAngle = new Vector2(bullet.PlayerVectorX, bullet.PlayerVectorY);
             
             // プレイヤーから離す距離
+            
             if (shotAngle == Vector2.zero)
             {
-                shotAngle = Vector2.right;
+                if (IsPlayer1)
+                {
+                    shotAngle = Vector2.right;
+                }
+                else
+                {
+                    shotAngle = Vector2.left;
+                }
             }
 
             // 斜め方向かどうか判定
@@ -163,8 +175,11 @@ public class Player : MonoBehaviour
                 HaveBullet = false;
                 ShotCount++;
                 bullet.BulletBoundLimit = 5;
-                
-                Instantiate(Bullet, spawnPosition, Quaternion.identity);
+
+                GameObject newBullet = Instantiate(Bullet, spawnPosition, Quaternion.identity);
+
+                Bullet bulletScript = newBullet.GetComponent<Bullet>();
+                bulletScript.SetOwner(IsPlayer1);
             }
             //チャージショットの処理
             else if (ChargeTimer > 1.0 && ShotCount != 6)
@@ -198,7 +213,9 @@ public class Player : MonoBehaviour
         ShotCount++;
         bullet.BulletBoundLimit = 10;
         bullet.BulletSpeedMagnification = 4.5f;
-        Instantiate(Bullet, spawnPosition, Quaternion.identity);
+        GameObject newBullet = Instantiate(Bullet, spawnPosition, Quaternion.identity);
+        Bullet bulletScript = newBullet.GetComponent<Bullet>();
+        bulletScript.SetOwner(IsPlayer1);
     }
 
     private void PlayerShot_7(Vector3 spawnPosition)
@@ -209,7 +226,9 @@ public class Player : MonoBehaviour
         ShotCount = 0;
         bullet.BulletBoundLimit = 200;
         bullet.BulletSpeedMagnification = 6.0f;
-        Instantiate(Bullet, spawnPosition, Quaternion.identity);
+        GameObject newBullet = Instantiate(Bullet, spawnPosition, Quaternion.identity);
+        Bullet bulletScript = newBullet.GetComponent<Bullet>();
+        bulletScript.SetOwner(IsPlayer1);
     }
 
     private void PlayerAnimation()

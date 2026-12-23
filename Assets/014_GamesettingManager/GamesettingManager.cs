@@ -9,6 +9,6 @@ public class GamesettingManager : MonoBehaviour
     }
 
     //デフォルトはCPUのモードを選択する
-    public static GameMode SelectedMode = GameMode.CPU;
-
+    //public static GameMode SelectedMode = GameMode.CPU;
+    public static GameMode SelectedMode = GameMode.PvP;
 }

@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1901345620951609504
 Transform:
   m_ObjectHideFlags: 0
@@ -113,6 +113,8 @@ MonoBehaviour:
   EnableShot: 0
   ShotCount: 0
   HaveBullet: 0
+  StraightSpawnDistance: 1.2
+  DiagonalSpawnDistance: 1.5
   PlayerShotRate: 15
   GoalShotRate: 15
   WallBounceShotRate: 70

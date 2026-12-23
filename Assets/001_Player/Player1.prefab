@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7294157717564719123}
   - component: {fileID: 5737525394628999009}
   m_Layer: 0
-  m_Name: Player
+  m_Name: Player1
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105,12 +105,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac24d63834cdb2847a58e9348b8f9504, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  MinX: -8.4
+  MaxX: -0.4
+  MinY: -4.4
+  MaxY: 4.4
   PlayerSpeed: 2
-  Bullet: {fileID: 4950518778253964740, guid: 3b9de66c248c6664ab210eb2169b8838, type: 3}
+  Bullet: {fileID: 5556774735498148815, guid: c55d0bd84c6f0214f94dd48110ed6bec, type: 3}
   EnableShot: 1
   ShotCount: 0
   HaveBullet: 1
   bullet: {fileID: 7245053728019266230, guid: c55d0bd84c6f0214f94dd48110ed6bec, type: 3}
+  StraightSpawnDistance: 1.2
+  DiagonalSpawnDistance: 1.5
+  UpKey: 119
+  DownKey: 100
+  LeftKey: 97
+  RightKey: 100
+  ShotKey: 32
 --- !u!61 &5737525394628999009
 BoxCollider2D:
   m_ObjectHideFlags: 0
